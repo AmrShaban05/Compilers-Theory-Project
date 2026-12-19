@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <!-- Scanner.cs / Token.cs use List, Dictionary, Linq... without 'using' lines -> need implicit usings -->
+    <ImplicitUsings>enable</ImplicitUsings>
+    <!-- lets the app also run if only a newer .NET (e.g. 10) is installed -->
+    <RollForward>LatestMajor</RollForward>
+  </PropertyGroup>
+</Project>
