@@ -25,10 +25,6 @@ namespace Rynix
         {
             return Symbols.Any(s => s.Name == name && s.Scope == currentScope);
         }
-        public bool ExistsFunction(string name, string currentScope)
-        {
-            return Symbols.Any(s => s.Name == name && s.Scope == currentScope && (s.Kind == "Function" || s.Kind == "Constructor"));
-        }
         public void Add(Symbol symbol)
         {
             Symbols.Add(symbol);
@@ -184,9 +180,9 @@ namespace Rynix
             string retType = ParseRetType(children[6]);
             if (!IsValidType(retType))
                 AddError($"Unknown return type '{retType}' for function '{funName}'.");
-            if (Table.ExistsFunction(funName, _currentScope))
+            if (Table.ExistsInCurrentScope(funName, _currentScope))
             {
-                AddError($"Duplicate function declaration '{funName}' in scope '{_currentScope}'.");
+                AddError($"Duplicate declaration '{funName}' in scope '{_currentScope}'.");
             }
             else
             {
@@ -214,7 +210,7 @@ namespace Rynix
         private void HandleConstructor(List<ParseNode> children)
         {
             var parameters = ExtractParams(children[2]);
-            if (Table.ExistsFunction("init", _currentScope))
+            if (Table.ExistsInCurrentScope("init", _currentScope))
             {
                 AddError($"Duplicate constructor 'init' in class.");
             }
