@@ -20,7 +20,7 @@ The compiler processes Rynix source code through three main stages:
 | :--- | :--- | :--- | :--- |
 | **Milestone 1** | Lexical Analysis (Scanner) | Completed | `Scanner.cs`, `Token.cs` |
 | **Milestone 2** | Syntax Analysis (Parser & CFG) | Completed | `Parser.cs`, `ParseNode.cs` (CFG construction, left-recursion & left-factoring elimination, terminal/production rules) |
-| **Milestone 3** | Semantic Analysis | In Progress | `SemanticAnalyzer.cs` (wiring `StartSemanticAnalysis` into the `Run` flow in `MainForm.cs`) |
+| **Milestone 3** | Semantic Analysis | Completed | `SemanticAnalyzer.cs` (wiring `StartSemanticAnalysis` into the `Run` flow in `MainForm.cs`) |
 
 ---
 
